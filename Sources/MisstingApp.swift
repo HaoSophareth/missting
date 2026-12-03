@@ -17,6 +17,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = CallDetector.shared
         PresenceMonitor.shared.start()
         UsageReporter.pingIfNeeded()
+        // Menu bar apps often stay running for days or weeks without being
+        // relaunched, so re-check every hour too. pingIfNeeded() throttles itself
+        // to roughly once a day, so this only keeps long-running installs counted
+        // as active instead of pinging more often.
+        Timer.scheduledTimer(withTimeInterval: 60 * 60, repeats: true) { _ in
+            UsageReporter.pingIfNeeded()
+        }
 
         // Show floating alert for in-progress meetings when laptop wakes from sleep
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -27,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NotificationManager.shared.alertInProgressMeetings(CalendarManager.shared.meetings)
             CalendarManager.shared.fetchMeetings()
             AutoJoinManager.shared.checkInProgressMeetings()
+            UsageReporter.pingIfNeeded()
         }
 
         if !UserDefaults.standard.bool(forKey: "hasLaunchedBefore") {
