@@ -14,6 +14,11 @@ struct MeetingListView: View {
     @State private var signInError: String?
     @State private var dayOffset = 0
     @State private var hasAutoAdvancedDay = false
+    /// The calendar day `dayOffset` was chosen relative to. The hosting view
+    /// lives for the whole app session, so without this a "Tomorrow" picked
+    /// (or auto-advanced to) last night silently becomes the day *after*
+    /// today once midnight passes — hiding today's schedule entirely.
+    @State private var dayAnchor = Calendar.current.startOfDay(for: Date())
     @State private var menuBarIconConfirmed = false
 
     private var accepted: [Meeting] {
@@ -70,7 +75,11 @@ struct MeetingListView: View {
         .background(Color(white: 0.06))
         .onAppear {
             dismissed.removeAll()
+            resetDayIfDateChanged()
             CalendarManager.shared.startRefreshingIfSignedIn()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            resetDayIfDateChanged()
         }
         .onChange(of: auth.isSignedIn) { signedIn in
             if signedIn {
@@ -88,11 +97,24 @@ struct MeetingListView: View {
         }
         .onChange(of: calendar.meetings) { meetings in
             NotificationManager.shared.checkAndNotify(meetings: meetings, offsets: settings.enabledOffsets)
+            resetDayIfDateChanged()
             advanceToFirstMeetingDayIfNeeded()
         }
     }
 
-    /// Runs once per session, right after the first real fetch lands: if
+    /// If the calendar day has rolled over since `dayOffset` was picked, go
+    /// back to Today and let the empty-day auto-advance run again for the new
+    /// date, instead of keeping a stale relative offset.
+    private func resetDayIfDateChanged() {
+        let today = Calendar.current.startOfDay(for: Date())
+        guard today != dayAnchor else { return }
+        dayAnchor = today
+        dayOffset = 0
+        hasAutoAdvancedDay = false
+        advanceToFirstMeetingDayIfNeeded()
+    }
+
+    /// Runs once per day, right after the first real fetch lands: if
     /// today has nothing, jump straight to the next day that actually has a
     /// meeting instead of leaving a first-time (or simply schedule-free)
     /// user staring at an empty "No meetings" today with no obvious next step.
