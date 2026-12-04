@@ -33,6 +33,15 @@ final class UpdateManager: NSObject, ObservableObject {
 }
 
 extension UpdateManager: SPUUpdaterDelegate {
+    // Sparkle's silent updates normally wait until the app quits, and a menu
+    // bar app almost never quits, so downloaded updates could sit unused for
+    // days or weeks. Install as soon as the update is ready instead: Sparkle
+    // swaps the app and relaunches it in a second or two, with no prompt.
+    func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem, immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        DispatchQueue.main.async { immediateInstallHandler() }
+        return true
+    }
+
     func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
         DispatchQueue.main.async {
             self.updateAvailable = true
