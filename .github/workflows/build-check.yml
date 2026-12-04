@@ -1,0 +1,14 @@
+name: Build check
+
+# Compiles the app on every pull request, so a change that doesn't build is
+# caught before it's tagged for release.
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: swift build -c release

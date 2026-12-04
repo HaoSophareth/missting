@@ -12,8 +12,12 @@ final class JoinTracker {
 
     // MARK: - Joined
 
-    func markJoined(_ meeting: Meeting) {
-        add(compoundKey(meeting), to: joinedKey)
+    /// `auto` is true when Missting opened the meeting on its own. Sends one
+    /// anonymous usage event the first time a meeting is marked (see UsageReporter).
+    func markJoined(_ meeting: Meeting, auto: Bool = false) {
+        if add(compoundKey(meeting), to: joinedKey) {
+            UsageReporter.event(auto ? "autojoin" : "join")
+        }
     }
 
     func hasJoined(_ meeting: Meeting) -> Bool {
@@ -27,7 +31,9 @@ final class JoinTracker {
     // MARK: - Dismissed ("leave me alone about this meeting")
 
     func markDismissed(_ meeting: Meeting) {
-        add(compoundKey(meeting), to: dismissedKey)
+        if add(compoundKey(meeting), to: dismissedKey) {
+            UsageReporter.event("dismiss")
+        }
     }
 
     func isDismissed(_ meeting: Meeting) -> Bool {
@@ -49,11 +55,14 @@ final class JoinTracker {
         UserDefaults.standard.stringArray(forKey: key) ?? []
     }
 
-    private func add(_ value: String, to key: String) {
+    /// Returns true only if the value wasn't already there.
+    @discardableResult
+    private func add(_ value: String, to key: String) -> Bool {
         var items = list(key)
-        guard !items.contains(value) else { return }
+        guard !items.contains(value) else { return false }
         items.append(value)
         UserDefaults.standard.set(items, forKey: key)
+        return true
     }
 
     private func remove(_ value: String, from key: String) {
