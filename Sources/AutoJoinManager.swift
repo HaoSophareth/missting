@@ -308,7 +308,7 @@ final class AutoJoinManager: ObservableObject {
         FloatingAlertManager.shared.dismiss(meetingId: meeting.id)
         NSSound(named: "Funk")?.play()
         NSWorkspace.shared.open(url)
-        JoinTracker.shared.markJoined(meeting)
+        JoinTracker.shared.markJoined(meeting, auto: true)
         NotificationCenter.default.post(name: .meetingAutoJoined, object: meeting.id)
     }
 
