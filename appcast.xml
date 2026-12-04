@@ -4,15 +4,15 @@
     <title>Missting</title>
     <link>https://github.com/HaoSophareth/missting</link>
     <item>
-      <title>Version 1.1.48</title>
-      <pubDate>Thu, 03 Dec 2026 19:08:24 +0000</pubDate>
-      <sparkle:version>1.1.48</sparkle:version>
-      <sparkle:shortVersionString>1.1.48</sparkle:shortVersionString>
+      <title>Version 1.1.49</title>
+      <pubDate>Fri, 04 Dec 2026 16:44:13 +0000</pubDate>
+      <sparkle:version>1.1.49</sparkle:version>
+      <sparkle:shortVersionString>1.1.49</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-      <link>https://github.com/HaoSophareth/missting/releases/tag/v1.1.48</link>
+      <link>https://github.com/HaoSophareth/missting/releases/tag/v1.1.49</link>
       <enclosure
-        url="https://github.com/HaoSophareth/missting/releases/download/v1.1.48/Missting.zip"
-        sparkle:edSignature="wPrdvPbIzDskp3x1r+Qlig768l7HpVAKiq1W8Ag5l6tkN540nmc8FLnJjJ4SJboVpgIXk13GCjjZxSbjajyyBw==" length="3261099"
+        url="https://www.phareth.com/missting/update/1.1.49/Missting.zip"
+        sparkle:edSignature="lAeAVfnQpJp8qBYhelDMVZCxS5O2ZbfMb4fbFQDN2RcEzawslI5y5jzBUW9fmSLIqZIBGH3OfV+r02ONE3EsCA==" length="3265775"
         type="application/octet-stream"/>
     </item>
   </channel>
