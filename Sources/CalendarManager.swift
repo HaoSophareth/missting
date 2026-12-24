@@ -93,7 +93,7 @@ final class CalendarManager: ObservableObject {
     // Known video-conferencing platforms — matched regardless of which field
     // (location or description) the link happens to sit in.
     private static let linkPattern = try! NSRegularExpression(
-        pattern: #"https://(?:meet\.google\.com/[^\s\"<]+|[\w.\-]*zoom\.us/(?:j|my)/[^\s\"<]+|teams\.microsoft\.com/[^\s\"<]+|teams\.live\.com/[^\s\"<]+|[\w.\-]*webex\.com/[^\s\"<]+|[\w.\-]*gotomeet(?:ing)?\.(?:com|me)/[^\s\"<]+|bluejeans\.com/[^\s\"<]+|whereby\.com/[^\s\"<]+|meet\.jit\.si/[^\s\"<]+|join\.me/[^\s\"<]+|chime\.aws/[^\s\"<]+|8x8\.vc/[^\s\"<]+|ringcentral\.com/[^\s\"<]*meet[^\s\"<]*|calendly\.com/events/[\w-]+/(?:google_meet|zoom|microsoft_teams)[^\s\"<]*)"#
+        pattern: #"https://(?:meet\.google\.com/[^\s\"<]+|[\w.\-]*zoom\.us/(?:j|my)/[^\s\"<]+|teams\.microsoft\.com/[^\s\"<]+|teams\.live\.com/[^\s\"<]+|[\w.\-]*webex\.com/[^\s\"<]+|[\w.\-]*gotomeet(?:ing)?\.(?:com|me)/[^\s\"<]+|bluejeans\.com/[^\s\"<]+|whereby\.com/[^\s\"<]+|meet\.jit\.si/[^\s\"<]+|join\.me/[^\s\"<]+|chime\.aws/[^\s\"<]+|8x8\.vc/[^\s\"<]+|ringcentral\.com/[^\s\"<]*meet[^\s\"<]*|classroom\.italki\.com/[^\s\"<]+|[\w.\-]*preply\.com/[^\s\"<]*(?:lesson|room|classroom|call)[^\s\"<]*|calendly\.com/events/[\w-]+/(?:google_meet|zoom|microsoft_teams)[^\s\"<]*)"#
     )
     private static let anyURLPattern = try! NSRegularExpression(
         pattern: #"https://[^\s\"<]+"#
